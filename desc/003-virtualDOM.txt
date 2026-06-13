@@ -1,0 +1,7 @@
+상태 관리: App 컴포넌트에서 useState를 사용해 number1과 number2라는 두 개의 상태(초기값 0)를 관리합니다.
+
+이벤트 처리: 'Change' 버튼을 누르면 handleChange 함수가 실행되어 number1은 2씩, number2는 3씩 증가합니다.
+
+컴포넌트 재사용: 변경된 각각의 숫자는 부모(App)로부터 데이터(props)를 전달받는 Child 컴포넌트 버튼에 각각 표시됩니다.
+
+화면 렌더링: React 18 CDN을 호출하여 작성된 이 React 애플리케이션은 HTML의 <div id="root"> 공간에 최종 출력됩니다.

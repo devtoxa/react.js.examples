@@ -1,0 +1,7 @@
+React 및 Babel 환경 구축: 빌드 도구(Vite, CRA 등) 없이 CDN 링크만으로 브라우저에 React 18과 JSX 변환을 위한 Babel 환경을 구현했습니다.
+
+상태 관리 및 상태 끌어올리기: 부모 컴포넌트(App)에서 useState로 숫자 상태(number)와 이를 변경하는 함수(increase)를 관리합니다.
+
+Props를 통한 데이터 전달: 부모 컴포넌트가 자식 컴포넌트(Child)에게 상태 데이터와 클릭 이벤트를 작동시킬 함수를 Props로 넘겨줍니다.
+
+컴포넌트 렌더링: 최종적으로 ReactDOM.render를 사용하여 생성된 <App /> 컴포넌트를 HTML의 #root 디브(div) 엘리먼트에 주입해 화면에 출력합니다.
