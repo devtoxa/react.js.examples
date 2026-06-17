@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>React CDN Hello</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script>
+        // React.createElement를 e로 축약
+        const e = React.createElement;
+        const { useState } = React;
+
+        // 1. 자식 컴포넌트 (Child)
+        const Child = ({ state, action }) => {
+            // <button type="button" onClick={action}>{state}</button> 과 동일
+            return e('button', { type: 'button', onClick: action }, state);
+        };
+
+        // 2. 부모 컴포넌트 (App)
+        const App = () => {
+            const [number, setNumber] = useState(0);
+            const increase = () => setNumber(number + 1);
+
+            // <Child state={number} action={increase} /> 와 동일
+            return e(Child, { state: number, action: increase });
+        };
+
+        // 3. React 18 표준 렌더링 방식 적용
+        const dom = document.querySelector("#root");
+        const root = ReactDOM.createRoot(dom); // createRoot 사용
+        root.render(e(App)); // 렌더링
+    </script>
+
+</body>
+
+</html>

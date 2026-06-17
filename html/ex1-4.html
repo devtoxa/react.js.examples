@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>React CDN Custom Hook</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script>
+        // React.createElement를 e로 축약
+        const e = React.createElement;
+        const { useState } = React;
+
+        // 1. 커스텀 훅 (Custom Hook) - 순수 자바스크립트이므로 그대로 유지
+        const useButtonClickCount = () => {
+            const [count, setCount] = useState(0);
+            const handleClick = () => {
+                setCount(count + 1);
+            };
+            return [count, handleClick];
+        };
+
+        // 2. 마이 컴포넌트 (MyComponent)
+        const MyComponent = () => {
+            const [count, handleClick] = useButtonClickCount();
+
+            // <div> <p>...</p> <button>...</button> </div> 구조 변환
+            return e('div', null,
+                e('p', null, `Button clicked ${count} times`),
+                e('button', { onClick: handleClick }, 'Click me')
+            );
+        };
+
+        // 3. 부모 컴포넌트 (App)
+        const App = () => {
+            // <MyComponent /> 와 동일
+            return e(MyComponent);
+        };
+
+        // 4. React 18 표준 렌더링 방식
+        const rootContainer = document.querySelector("#root");
+        const root = ReactDOM.createRoot(rootContainer);
+        root.render(e(App)); // 렌더링
+    </script>
+
+</body>
+
+</html>

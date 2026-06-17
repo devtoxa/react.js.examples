@@ -1,31 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 
 <head>
     <meta charset="UTF-8">
-    <title></title>
-    <!-- React CDN -->
+    <title>React CDN API Fetch</title>
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-
-    <!-- Babel CDN -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <style>
-
-    </style>
-
 </head>
 
 <body>
 
     <div id="root"></div>
 
-
-    <script type="text/babel">
+    <script>
+        // React.createElement를 e로 축약
+        const e = React.createElement;
         const { useState, useEffect } = React;
+
+        // 마이 컴포넌트 (MyComponent)
         const MyComponent = () => {
             const [userData, setUserData] = useState(null);
             const [loading, setLoading] = useState(true);
+
             useEffect(() => {
                 const fetchUserData = async () => {
                     setLoading(true);
@@ -33,24 +29,27 @@
                     const data = await response.json();
                     setUserData(data);
                     setLoading(false);
-                }
+                };
                 fetchUserData();
-            },[]);
+            }, []); // 빈 배열로 첫 렌더링 시에만 실행
+
+            // 조건부 렌더링 분기 처리
             if (loading) {
-                return <div>loading...</div>;
+                // <div>loading...</div>
+                return e('div', null, 'loading...');
             }
-            return (
-                <div>
-                    <h2>{userData.name}</h2>
-                    <p>
-                        Email : {userData.email}
-                        Phone : {userData.phone}
-                    </p>
-                </div>
+
+            // 데이터 로드가 완료되었을 때 화면 구조 변환
+            return e('div', null,
+                e('h2', null, userData.name),
+                e('p', null, `Email : ${userData.email} Phone : ${userData.phone}`)
             );
-        }
-        const root = document.querySelector("#root");
-        ReactDOM.createRoot(root).render(<MyComponent />);
+        };
+
+        // React 18 표준 렌더링 방식
+        const rootContainer = document.querySelector("#root");
+        const root = ReactDOM.createRoot(rootContainer);
+        root.render(e(MyComponent)); // 렌더링
     </script>
 
 </body>
