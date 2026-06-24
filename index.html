@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML</title>
+    <title>REACT.JS</title>
     <style>
         /* 기본 리셋 */
         * {
@@ -32,6 +33,12 @@
             background-color: #f9f9f9;
         }
 
+        h1 {
+            padding: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #ccc;
+        }
+
         ul {
             list-style-type: none;
         }
@@ -43,10 +50,25 @@
             text-decoration: none;
             border-bottom: 1px solid #eee;
             font-size: 14px;
+            transition: all 0.2s;
         }
 
         li a:hover {
             background-color: #e9e9e9;
+        }
+
+        /* 🌟 [추가] 메뉴 활성화(Active) 스타일 */
+        li a.active {
+            background-color: #e2e8f0;
+            /* 연한 블루 그레이 배경 */
+            color: #1e40af;
+            /* 짙은 파란색 글씨 */
+            font-weight: bold;
+            /* 굵은 글씨 */
+            border-left: 4px solid #3b82f6;
+            /* 왼쪽에 파란색 강조 선 */
+            padding-left: 11px;
+            /* 선이 생겨서 밀리는 만큼 왼쪽 패딩 조절 */
         }
 
         section {
@@ -176,7 +198,6 @@
             <li><a class="link" href="html/ex1-4.html" target="obj">ex1-4.html - customHook</a></li>
             <li><a class="link" href="html/ex1-5.html" target="obj">ex1-5.html - useEffect</a></li>
             <li><a class="link" href="html/ex1-6.html" target="obj">ex1-6.html - useEffect2</a></li>
-
         </ul>
     </header>
 
@@ -190,7 +211,7 @@
         <div class="resizer-v" id="resizerY1"></div>
 
         <div class="code container" id="boxCode">
-            <object data="txt/ex1-1.txt" id="code"></object>
+            <object data="code/ex1-1.html" id="code"></object>
         </div>
 
         <div class="resizer-v" id="resizerY2"></div>
@@ -201,20 +222,29 @@
     </section>
 
     <script>
-        /* 1. 콘텐츠 전환 로직 */
+        /* 1. 콘텐츠 전환 및 메뉴 활성화 로직 */
+        const objObject = document.getElementById('obj');
         const codeObject = document.getElementById('code');
         const descObject = document.getElementById('desc');
         const linkElements = document.querySelectorAll(".link");
 
         linkElements.forEach(link => {
             link.addEventListener('click', function (e) {
+                e.preventDefault(); // <a> 태그 본래의 페이지 이동 현상 방지
+
                 const fullUrl = e.currentTarget.href;
                 const urlParts = fullUrl.split('/');
                 const fileNameWithExt = urlParts[urlParts.length - 1];
                 const fileName = fileNameWithExt.split('.')[0];
 
-                codeObject.data = `txt/${fileName}.txt`;
+                // 콘텐츠 변경
+                objObject.data = `html/${fileName}.html`;
+                codeObject.data = `code/${fileName}.html`;
                 descObject.data = `desc/${fileName}.txt`;
+
+                // 🌟 모든 링크에서 active 클래스 제거 후 클릭한 링크에만 추가
+                linkElements.forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
 
                 // 모바일 편의 기능: 메뉴 클릭 시 본문 영역으로 자동 스크롤 이동
                 if (window.innerWidth <= 768) {
@@ -222,6 +252,11 @@
                 }
             });
         });
+
+        // 🌟 페이지 처음 로드 시 첫 번째 메뉴에 'active' 클래스 기본 부여
+        if (linkElements.length > 0) {
+            linkElements[0].classList.add('active');
+        }
 
         /* 2. 영역 크기 조절 (Resizer) 로직 */
         const sidebar = document.getElementById('sidebar');
